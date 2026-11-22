@@ -1,223 +1,192 @@
-//Main.java
+// Main.java (JavaFX version)
 
-import javax.swing.*;
-import java.awt.Graphics;
+import javafx.application.Application;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.Pane;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
+import javafx.stage.Stage;
+
 import java.io.File;
-import java.awt.Font;
 
-public class Main {
+public class Main extends Application {
+
+    // Same window size as the Swing version
+    private static final double WIDTH = 1920;
+    private static final double HEIGHT = 1080;
+
     public static void main(String[] args) {
+        launch(args); // starts JavaFX and calls start(...)
+    }
 
-        SwingUtilities.invokeLater(() -> {
+    @Override
+    public void start(Stage stage) {
 
-            // Look for the image in the working directory first,
-            // then next to the compiled class file.
-            File imageFile = new File("GPA Calculator Template.png");
-            if (!imageFile.exists()) {
-                try {
-                    File classDir = new File(Main.class.getProtectionDomain()
-                            .getCodeSource().getLocation().toURI());
-                    if (classDir.isFile()) classDir = classDir.getParentFile();
-                    imageFile = new File(classDir, "GPA Calculator Template.png");
-                } catch (Exception ignored) { }
-            }
-            ImageIcon backgroundImage =
-                    new ImageIcon(imageFile.getAbsolutePath());
+        // Look for the image in the working directory first,
+        // then next to the compiled class file.
+        File imageFile = new File("GPA Calculator Template.png");
+        if (!imageFile.exists()) {
+            try {
+                File classDir = new File(Main.class.getProtectionDomain()
+                        .getCodeSource().getLocation().toURI());
+                if (classDir.isFile()) classDir = classDir.getParentFile();
+                imageFile = new File(classDir, "GPA Calculator Template.png");
+            } catch (Exception ignored) { }
+        }
+        Image backgroundImage = new Image(imageFile.toURI().toString());
 
-            if (backgroundImage.getIconWidth() <= 0) {
-                // Warn, but keep running so the calculator still works
-                JOptionPane.showMessageDialog(
-                        null,
-                        "Could not load the image:\n"
-                                + imageFile.getAbsolutePath()
-                                + "\n\nThe calculator will open without the background.",
-                        "Image Warning",
-                        JOptionPane.WARNING_MESSAGE
-                );
-            }
+        if (backgroundImage.isError() || backgroundImage.getWidth() <= 0) {
+            // Warn, but keep running so the calculator still works
+            showMessage(null, Alert.AlertType.WARNING, "Image Warning",
+                    "Could not load the image:\n"
+                            + imageFile.getAbsolutePath()
+                            + "\n\nThe calculator will open without the background.");
+        }
 
-            JFrame frame = new JFrame("College GPA Calculator");
-            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        // A Pane places children at exact x/y positions,
+        // just like a JPanel with setLayout(null).
+        Pane background = new Pane();
 
-            JPanel background = new JPanel() {
-                @Override
-                protected void paintComponent(Graphics g) {
-                    super.paintComponent(g);
+        // The background picture, stretched to fill the window
+        // (replaces the paintComponent override).
+        ImageView bgView = new ImageView(backgroundImage);
+        bgView.setFitWidth(WIDTH);
+        bgView.setFitHeight(HEIGHT);
+        background.getChildren().add(bgView);
 
-                    g.drawImage(
-                            backgroundImage.getImage(),
-                            0, 0,
-                            getWidth(), getHeight(),
-                            this
-                    );
-                }
-            };
+        TextField hBox1 = makeBox(414, 295, 172, 101);
+        TextField gBox1 = makeBox(596, 295, 172, 101);
 
-            JTextField hBox1 = new JTextField();
-            hBox1.setBounds(414, 295, 172, 101);
+        TextField hBox2 = makeBox(414, 406, 172, 101);
+        TextField gBox2 = makeBox(596, 406, 172, 101);
 
-            JTextField gBox1 = new JTextField();
-            gBox1.setBounds(596, 295, 172, 101);
+        TextField hBox3 = makeBox(414, 518, 172, 101);
+        TextField gBox3 = makeBox(596, 518, 172, 101);
 
-            JTextField hBox2 = new JTextField();
-            hBox2.setBounds(414, 406, 172, 101);
+        TextField hBox4 = makeBox(414, 630, 172, 101);
+        TextField gBox4 = makeBox(596, 630, 172, 101);
 
-            JTextField gBox2 = new JTextField();
-            gBox2.setBounds(596, 406, 172, 101);
+        TextField hBox5 = makeBox(414, 742, 172, 101);
+        TextField gBox5 = makeBox(596, 742, 172, 101);
 
-            JTextField hBox3 = new JTextField();
-            hBox3.setBounds(414, 518, 172, 101);
+        TextField hBox6 = makeBox(798, 295, 172, 101);
+        TextField gBox6 = makeBox(980, 295, 172, 101);
 
-            JTextField gBox3 = new JTextField();
-            gBox3.setBounds(596, 518, 172, 101);
+        TextField hBox7 = makeBox(798, 406, 172, 101);
+        TextField gBox7 = makeBox(980, 406, 172, 101);
 
-            JTextField hBox4 = new JTextField();
-            hBox4.setBounds(414, 630, 172, 101);
+        TextField hBox8 = makeBox(798, 518, 172, 101);
+        TextField gBox8 = makeBox(980, 518, 172, 101);
 
-            JTextField gBox4 = new JTextField();
-            gBox4.setBounds(596, 630, 172, 101);
+        TextField hBox9 = makeBox(798, 630, 172, 101);
+        TextField gBox9 = makeBox(980, 630, 172, 101);
 
-            JTextField hBox5 = new JTextField();
-            hBox5.setBounds(414, 742, 172, 101);
+        TextField hBox10 = makeBox(798, 742, 172, 101);
+        TextField gBox10 = makeBox(980, 742, 172, 101);
 
-            JTextField gBox5 = new JTextField();
-            gBox5.setBounds(596, 742, 172, 101);
+        TextField gpaBox = makeBox(1185, 184, 238, 166);
+        gpaBox.setEditable(false); // output only, the user shouldn't type here
 
-            JTextField hBox6 = new JTextField();
-            hBox6.setBounds(798, 295, 172, 101);
+        // ---------- connect the GUI to GpaCalculator ----------
 
-            JTextField gBox6 = new JTextField();
-            gBox6.setBounds(980, 295, 172, 101);
+        // Put the boxes in arrays so we can loop over them.
+        // hourBoxes[i] and gradeBoxes[i] are the same course (row).
+        TextField[] hourBoxes = {hBox1, hBox2, hBox3, hBox4, hBox5,
+                                 hBox6, hBox7, hBox8, hBox9, hBox10};
+        TextField[] gradeBoxes = {gBox1, gBox2, gBox3, gBox4, gBox5,
+                                  gBox6, gBox7, gBox8, gBox9, gBox10};
 
-            JTextField hBox7 = new JTextField();
-            hBox7.setBounds(798, 406, 172, 101);
+        GpaCalculator calculator = new GpaCalculator();
 
-            JTextField gBox7 = new JTextField();
-            gBox7.setBounds(980, 406, 172, 101);
+        Font boxFont = Font.font("Times New Roman", 44);
+        for (int i = 0; i < hourBoxes.length; i++) {
+            hourBoxes[i].setFont(boxFont);
+            gradeBoxes[i].setFont(boxFont);
 
-            JTextField hBox8 = new JTextField();
-            hBox8.setBounds(798, 518, 172, 101);
+            hourBoxes[i].setAlignment(Pos.CENTER);
+            gradeBoxes[i].setAlignment(Pos.CENTER);
+        }
 
-            JTextField gBox8 = new JTextField();
-            gBox8.setBounds(980, 518, 172, 101);
+        gpaBox.setFont(Font.font("Times New Roman", FontWeight.BOLD, 60));
+        gpaBox.setAlignment(Pos.CENTER);
 
-            JTextField hBox9 = new JTextField();
-            hBox9.setBounds(798, 630, 172, 101);
+        Button calcButton = new Button("Calculate GPA");
+        calcButton.relocate(1185, 370);
+        calcButton.setPrefSize(238, 60);
+        calcButton.setFont(Font.font("Arial", FontWeight.BOLD, 25));
 
-            JTextField gBox9 = new JTextField();
-            gBox9.setBounds(980, 630, 172, 101);
+        calcButton.setOnAction(e -> {
+            calculator.reset(); // start fresh each time the button is clicked
+            int coursesEntered = 0;
 
-            JTextField hBox10 = new JTextField();
-            hBox10.setBounds(798, 742, 172, 101);
-
-            JTextField gBox10 = new JTextField();
-            gBox10.setBounds(980, 742, 172, 101);
-
-            JTextField gpaBox = new JTextField();
-            gpaBox.setBounds(1185, 184, 238, 166);
-            gpaBox.setEditable(false); // output only, the user shouldn't type here
-
-            // ---------- connect the GUI to GpaCalculator ----------
-
-            // Put the boxes in arrays so we can loop over them.
-            // hourBoxes[i] and gradeBoxes[i] are the same course (row).
-            JTextField[] hourBoxes = {hBox1, hBox2, hBox3, hBox4, hBox5,
-                                      hBox6, hBox7, hBox8, hBox9, hBox10};
-            JTextField[] gradeBoxes = {gBox1, gBox2, gBox3, gBox4, gBox5,
-                                       gBox6, gBox7, gBox8, gBox9, gBox10};
-
-            GpaCalculator calculator = new GpaCalculator();
-            
-            Font boxFont = new Font("Times New Roman", Font.PLAIN, 44);
             for (int i = 0; i < hourBoxes.length; i++) {
-                hourBoxes[i].setFont(boxFont);
-                gradeBoxes[i].setFont(boxFont);
+                String hoursText = hourBoxes[i].getText().trim();
+                String gradeText = gradeBoxes[i].getText().trim();
 
-
-                hourBoxes[i].setHorizontalAlignment(JTextField.CENTER);
-                gradeBoxes[i].setHorizontalAlignment(JTextField.CENTER);
-            } 
-
-            gpaBox.setFont(new Font("Times New Roman", Font.BOLD, 60));
-            gpaBox.setHorizontalAlignment(JTextField.CENTER);
-           
-            JButton calcButton = new JButton("Calculate GPA");
-            calcButton.setBounds(1185, 370, 238, 60);
-            calcButton.setFont(new Font("Arial", Font.BOLD, 25));
-
-
-            calcButton.addActionListener(e -> {
-                calculator.reset(); // start fresh each time the button is clicked
-                int coursesEntered = 0;
-
-                for (int i = 0; i < hourBoxes.length; i++) {
-                    String hoursText = hourBoxes[i].getText().trim();
-                    String gradeText = gradeBoxes[i].getText().trim();
-
-  
-                    if (hoursText.isEmpty() && gradeText.isEmpty()) {
-                        continue;
-                    }
-
-                    try {
-                        int hours = Integer.parseInt(hoursText);
-                        calculator.addCourse(hours, gradeText);
-                        coursesEntered++;
-                    } catch (NumberFormatException ex) {
-                        JOptionPane.showMessageDialog(frame,
-                                "Course " + (i + 1) + ": credit hours must be a whole number.",
-                                "Input Error", JOptionPane.ERROR_MESSAGE);
-                        return;
-                    } catch (IllegalArgumentException ex) {
-                        JOptionPane.showMessageDialog(frame,
-                                "Course " + (i + 1) + ": " + ex.getMessage(),
-                                "Input Error", JOptionPane.ERROR_MESSAGE);
-                        return;
-                    }
+                if (hoursText.isEmpty() && gradeText.isEmpty()) {
+                    continue;
                 }
 
-                if (coursesEntered == 0) {
-                    JOptionPane.showMessageDialog(frame,
-                            "Enter at least one course.",
-                            "Input Error", JOptionPane.ERROR_MESSAGE);
+                try {
+                    int hours = Integer.parseInt(hoursText);
+                    calculator.addCourse(hours, gradeText);
+                    coursesEntered++;
+                } catch (NumberFormatException ex) {
+                    showMessage(stage, Alert.AlertType.ERROR, "Input Error",
+                            "Course " + (i + 1) + ": credit hours must be a whole number.");
+                    return;
+                } catch (IllegalArgumentException ex) {
+                    showMessage(stage, Alert.AlertType.ERROR, "Input Error",
+                            "Course " + (i + 1) + ": " + ex.getMessage());
                     return;
                 }
+            }
 
-                gpaBox.setText(String.format("%.2f", calculator.getGpa()));
-            });
+            if (coursesEntered == 0) {
+                showMessage(stage, Alert.AlertType.ERROR, "Input Error",
+                        "Enter at least one course.");
+                return;
+            }
 
-
-            background.setLayout(null);
-
-            frame.setContentPane(background);
-
-            frame.setSize(1920, 1080);
-            frame.add(hBox1);
-            frame.add(gBox1);
-            frame.add(hBox2);
-            frame.add(gBox2);
-            frame.add(hBox3);
-            frame.add(gBox3);
-            frame.add(hBox4);
-            frame.add(gBox4);
-            frame.add(hBox5);
-            frame.add(gBox5);
-            frame.add(hBox6);
-            frame.add(gBox6);
-            frame.add(hBox7);
-            frame.add(gBox7);
-            frame.add(hBox8);
-            frame.add(gBox8);
-            frame.add(hBox9);
-            frame.add(gBox9);
-            frame.add(hBox10);
-            frame.add(gBox10);
-            frame.add(gpaBox);
-            frame.add(calcButton); // NEW
-            frame.setResizable(false);
-            frame.setLocationRelativeTo(null);
-            frame.setVisible(true);
+            gpaBox.setText(String.format("%.2f", calculator.getGpa()));
         });
+
+        // Add everything on top of the background image
+        background.getChildren().addAll(hourBoxes);
+        background.getChildren().addAll(gradeBoxes);
+        background.getChildren().addAll(gpaBox, calcButton);
+
+        Scene scene = new Scene(background, WIDTH, HEIGHT);
+        stage.setTitle("College GPA Calculator");
+        stage.setScene(scene);
+        stage.setResizable(false);
+        stage.centerOnScreen();
+        stage.show(); // closing the window exits the program by default
+    }
+
+    /** Creates a text box at an exact position and size (like setBounds in Swing). */
+    private static TextField makeBox(double x, double y, double width, double height) {
+        TextField box = new TextField();
+        box.relocate(x, y);
+        box.setPrefSize(width, height);
+        return box;
+    }
+
+    /** Shows a pop-up message (replaces JOptionPane.showMessageDialog). */
+    private static void showMessage(Stage owner, Alert.AlertType type,
+                                    String title, String message) {
+        Alert alert = new Alert(type);
+        if (owner != null) alert.initOwner(owner);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 }
 
