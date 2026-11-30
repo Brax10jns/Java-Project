@@ -13,14 +13,12 @@ import javafx.scene.layout.Pane;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
-
 import java.io.File;
-
 
 
 class GpaCalculator {
 
-    private double totalQualityPoints = 0; // sum of (grade points * credit hours)
+    private double totalQualityPoints = 0; //(grade points * credit hours)
     private int totalCreditHours = 0;
 
     // Converts a letter grade to grade points. Returns -1 if the grade isn't recognized.
@@ -55,7 +53,7 @@ class GpaCalculator {
         totalCreditHours += creditHours;
     }
 
-    // Returns the weighted GPA, or 0 if no courses were added.
+    // Returns the weighted GPA
     public double getGpa() {
         if (totalCreditHours == 0) {
             return 0;
@@ -74,11 +72,10 @@ class GpaCalculator {
 //Establishes the GUI and its parameters
 public class Main extends Application {
 
-    
     private static final double WIDTH = 960;
     private static final double HEIGHT = 500;
 
-    // Launches the JavaFX application
+    // Launches the application in JavaFX with the Liberica 25 JDK.
     public static void main(String[] args) {
         launch(args);
     }
@@ -100,7 +97,7 @@ public class Main extends Application {
         }
         Image backgroundImage = new Image(imageFile.toURI().toString());
 
-        // A Pane places children at exact x/y positions,
+        // The Pane places children at exact x/y positions,
         Pane background = new Pane();
 
         ImageView backGround = new ImageView(backgroundImage);
@@ -140,6 +137,8 @@ public class Main extends Application {
         TextField gpaBox = makeBox(786, 110, 162, 130);
         gpaBox.setEditable(false); 
 
+       
+       
         // Where the GUI is connected to the GPA calculator class and the calculations are performed.
 
         // Put the boxes in arrays so you can loop over them.
